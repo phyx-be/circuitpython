@@ -27,7 +27,9 @@ static const uint8_t adc_resolutions[] = {16, 14, 12, 10, 8};
 // cancelling the divider, i.e. full scale = reference / gain = VDD, which is
 // what the 16-bit analogio scaling contract assumes. Drivers only accept the
 // combinations their hardware supports (the nRF52 family SAADC has no full-VDD
-// reference and lands on VDD/4); probe down the ladder at construct time.
+// reference and lands on VDD/4); probe down the ladder at construct time. An
+// ADC with only its internal reference (the Allwinner GPADC: 1.8 V) ends the
+// ladder; its full scale is that reference, which reference_voltage reports.
 static const struct {
     enum adc_reference reference;
     enum adc_gain gain;
@@ -36,6 +38,7 @@ static const struct {
     {ADC_REF_VDD_1_2, ADC_GAIN_1_2},
     {ADC_REF_VDD_1_3, ADC_GAIN_1_3},
     {ADC_REF_VDD_1_4, ADC_GAIN_1_4},
+    {ADC_REF_INTERNAL, ADC_GAIN_1},
 };
 
 void common_hal_analogio_analogin_construct(analogio_analogin_obj_t *self, const mcu_pin_obj_t *pin) {
@@ -120,6 +123,7 @@ void common_hal_analogio_analogin_construct(analogio_analogin_obj_t *self, const
     self->adc = adc;
     self->channel_id = channel;
     self->resolution = resolution;
+    self->reference_mv = channel_cfg.reference == ADC_REF_INTERNAL ? adc_ref_internal(adc) : 0;
 }
 
 bool common_hal_analogio_analogin_deinited(analogio_analogin_obj_t *self) {
@@ -167,7 +171,12 @@ uint16_t common_hal_analogio_analogin_get_value(analogio_analogin_obj_t *self) {
 }
 
 float common_hal_analogio_analogin_get_reference_voltage(analogio_analogin_obj_t *self) {
-    // Hard-coded until the reference-voltage query API (upstream adc_ref_get())
-    // is available; every other port also reports the nominal analog supply.
+    // The internal reference's voltage when the ADC samples against it;
+    // otherwise hard-coded until the reference-voltage query API (upstream
+    // adc_ref_get()) is available; every other port also reports the nominal
+    // analog supply.
+    if (self->reference_mv != 0) {
+        return self->reference_mv / 1000.0f;
+    }
     return 3.3f;
 }

@@ -34,6 +34,10 @@ endif()
 if(CONFIG_ADC_MCUX_LPADC OR CONFIG_DAC_MCUX_LPDAC)
   zephyr_library_sources(src/nxp/mcxn/iobroker_analog.c)
 endif()
+# The Allwinner T113 GPADC (tess-zephyr's driver, Phyx Tess).
+zephyr_library_sources_ifdef(CONFIG_ADC_SUNXI_GPADC
+  src/allwinner/sunxi/iobroker_analog.c
+)
 
 # PWM channel allocation for the emulated PWM controllers on native_sim (the
 # nRF implementation is part of src/nordic/nrf/iobroker_route.c).
@@ -58,6 +62,7 @@ set(IOBROKER_PACKAGE_CONFIGS
   IOBROKER_PACKAGE_RP2040_QFN56
   IOBROKER_PACKAGE_MCXN947_VDF
   IOBROKER_PACKAGE_MCXN947_VNL
+  IOBROKER_PACKAGE_T113_S3_ELQFP128
 )
 set(IOBROKER_PACKAGE_TOMLS
   nrf54l15_qfn48
@@ -68,6 +73,7 @@ set(IOBROKER_PACKAGE_TOMLS
   rp2040_qfn56
   mcxn947_vdf
   mcxn947_vnl
+  t113_s3_elqfp128
 )
 set(pkg_selected)
 set(pkg_name)

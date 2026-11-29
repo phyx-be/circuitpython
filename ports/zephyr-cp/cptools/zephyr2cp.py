@@ -57,6 +57,7 @@ MANUAL_COMPAT_TO_DRIVER = {
     "allwinner_sun20i_d1_gpio": "gpio",
     "allwinner_sun20i_d1_pwm": "pwm",
     "allwinner_sun20i_d1_musb": "usb/udc",
+    "allwinner_sun20i_d1_gpadc": "adc",
 }
 
 # These are controllers, not the flash devices themselves.
@@ -78,6 +79,7 @@ ANALOG_COMPAT = {
     "renesas_ra_dac": "dac",
     "nxp_lpc_lpadac": "adc",
     "nxp_lpdac": "dac",
+    "allwinner_sun20i_d1_gpadc": "adc",
 }
 
 AUDIOBUSIO_CLASSES = {"i2s": "I2SOut"}
@@ -1347,15 +1349,21 @@ def zephyr_dts_to_cp_board(board_id, portdir, builddir, zephyrbuilddir, mpconfig
     # Hardware port index of each GPIO controller; it defines the global pin
     # numbering (index * 32 + pin) that pin objects and the iobroker module
     # both use. On nRF SoCs the index comes from the label digits (gpio0 ->
-    # port 0, gpio6 -> port 6). Virtual GPIO controllers, such as the
-    # infineon,cyw43-gpio on the Pico 2 W, get the lowest unused index so they
-    # never collide with a numbered controller.
+    # port 0, gpio6 -> port 6), on SoCs with lettered ports from the letter
+    # (gpiob -> port 1, as the Allwinner package map numbers them). Virtual
+    # GPIO controllers, such as the infineon,cyw43-gpio on the Pico 2 W, get
+    # the lowest unused index so they never collide with a numbered
+    # controller.
     port_indexes = {}
     used_indexes = set()
     for label in sorted(ioports.keys()):
         match = re.match(r"^gpio(\d+)$", label)
+        letter = re.match(r"^gpio([a-z])$", label)
         if match:
             port_indexes[label] = int(match.group(1))
+            used_indexes.add(port_indexes[label])
+        elif letter:
+            port_indexes[label] = ord(letter.group(1)) - ord("a")
             used_indexes.add(port_indexes[label])
     for label in sorted(ioports.keys()):
         if label in port_indexes:

@@ -18,4 +18,6 @@ typedef struct {
     const struct device *adc;
     uint8_t channel_id;
     uint8_t resolution;
+    // The internal reference in mV when the channel samples against it, else 0
+    uint16_t reference_mv;
 } analogio_analogin_obj_t;

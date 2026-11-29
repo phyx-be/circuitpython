@@ -39,10 +39,11 @@
 
 // ADC pad allocation is available when a supported ADC device is built: the
 // nRF SAADC driver (src/nordic/nrf/), the NXP MCX N LPADC
-// (src/nxp/mcxn/) or the emulated ADC (src/emul/, native_sim). Without it
-// the allocate function reports -ENOSYS.
+// (src/nxp/mcxn/), the Allwinner T113 GPADC (src/allwinner/sunxi/) or the
+// emulated ADC (src/emul/, native_sim). Without it the allocate function
+// reports -ENOSYS.
 #if defined(CONFIG_ADC_NRFX_SAADC) || defined(CONFIG_ADC_EMUL) || \
-    defined(CONFIG_ADC_MCUX_LPADC)
+    defined(CONFIG_ADC_MCUX_LPADC) || defined(CONFIG_ADC_SUNXI_GPADC)
 #define IOBROKER_ADC 1
 #else
 #define IOBROKER_ADC 0

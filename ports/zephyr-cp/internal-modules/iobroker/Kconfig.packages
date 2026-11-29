@@ -81,6 +81,14 @@ config IOBROKER_PACKAGE_MCXN947_VNL
 	  which Zephyr orders as MCXN947VNL. 100 pins, 78 routable GPIOs,
 	  numbered as the datasheet numbers the pins.
 
+config IOBROKER_PACKAGE_T113_S3_ELQFP128
+	bool "Allwinner T113-S3 eLQFP128"
+	depends on SOC_SUN8I_T113
+	help
+	  eLQFP128 package pin map for the Allwinner T113-S3. 128 pins, 72
+	  GPIOs and the analog-only GPADC0 input, numbered as the datasheet
+	  numbers the pins. Used by the Phyx Tess.
+
 choice IOBROKER_PACKAGE
 	default IOBROKER_PACKAGE_NRF54L15_QFN48 if SOC_NRF54L15 || SOC_NRF54L10 || SOC_NRF54L05
 	default IOBROKER_PACKAGE_NRF54LM20_CSP98 if SOC_NRF54LM20A || SOC_NRF54LM20B
@@ -89,5 +97,6 @@ choice IOBROKER_PACKAGE
 	default IOBROKER_PACKAGE_RP2040_QFN56 if SOC_RP2040
 	default IOBROKER_PACKAGE_MCXN947_VDF if SOC_PART_NUMBER_MCXN947VDF
 	default IOBROKER_PACKAGE_MCXN947_VNL if SOC_PART_NUMBER_MCXN947VNL
+	default IOBROKER_PACKAGE_T113_S3_ELQFP128 if SOC_SUN8I_T113
 	default IOBROKER_PACKAGE_ONE_TO_ONE
 endchoice

@@ -1,0 +1,448 @@
+# Package pin map for t113_s3_elqfp128, transcribed from the T113-S3
+# datasheet (v1.6), Table 4-2 (Pin Characteristics), with a one-off
+# pdftotext -layout parse. Review against Figure 7-1 (Pin Map) before
+# editing by hand.
+#
+# eLQFP128: pins are numbered as the datasheet numbers them, and 'gpio' is
+# the global GPIO number, port index * 32 + pin with the port index from the
+# port letter (PA = 0, PB = 1, ...; the T113-S3 bonds no PA pins). GPADC0
+# (pin 101) is an analog-only pad: the GPADC's single input.
+
+name = "t113_s3_elqfp128"
+socs = ["SOC_SUN8I_T113"]
+
+[[pins]]
+pin = 1
+pad_name = "PG6"
+gpio = 198
+
+
+[[pins]]
+pin = 2
+pad_name = "PG7"
+gpio = 199
+
+
+[[pins]]
+pin = 3
+pad_name = "PG8"
+gpio = 200
+
+
+[[pins]]
+pin = 4
+pad_name = "PG9"
+gpio = 201
+
+
+[[pins]]
+pin = 5
+pad_name = "PG10"
+gpio = 202
+
+
+[[pins]]
+pin = 6
+pad_name = "PG11"
+gpio = 203
+
+
+[[pins]]
+pin = 7
+pad_name = "PF0"
+gpio = 160
+
+
+[[pins]]
+pin = 8
+pad_name = "PF1"
+gpio = 161
+
+
+[[pins]]
+pin = 9
+pad_name = "PF2"
+gpio = 162
+
+
+[[pins]]
+pin = 10
+pad_name = "PF3"
+gpio = 163
+
+
+[[pins]]
+pin = 11
+pad_name = "PF4"
+gpio = 164
+
+
+[[pins]]
+pin = 12
+pad_name = "PF5"
+gpio = 165
+
+
+[[pins]]
+pin = 13
+pad_name = "PF6"
+gpio = 166
+
+
+[[pins]]
+pin = 14
+pad_name = "PC7"
+gpio = 71
+
+
+[[pins]]
+pin = 15
+pad_name = "PC6"
+gpio = 70
+
+
+[[pins]]
+pin = 16
+pad_name = "PC5"
+gpio = 69
+
+
+[[pins]]
+pin = 17
+pad_name = "PC4"
+gpio = 68
+
+
+[[pins]]
+pin = 18
+pad_name = "PC3"
+gpio = 67
+
+
+[[pins]]
+pin = 19
+pad_name = "PC2"
+gpio = 66
+
+
+[[pins]]
+pin = 31
+pad_name = "PE13"
+gpio = 141
+
+
+[[pins]]
+pin = 32
+pad_name = "PE12"
+gpio = 140
+
+
+[[pins]]
+pin = 33
+pad_name = "PE3"
+gpio = 131
+
+
+[[pins]]
+pin = 35
+pad_name = "PE2"
+gpio = 130
+
+
+[[pins]]
+pin = 36
+pad_name = "PE11"
+gpio = 139
+
+
+[[pins]]
+pin = 37
+pad_name = "PE10"
+gpio = 138
+
+
+[[pins]]
+pin = 38
+pad_name = "PE9"
+gpio = 137
+
+
+[[pins]]
+pin = 39
+pad_name = "PE8"
+gpio = 136
+
+
+[[pins]]
+pin = 40
+pad_name = "PE7"
+gpio = 135
+
+
+[[pins]]
+pin = 41
+pad_name = "PE6"
+gpio = 134
+
+
+[[pins]]
+pin = 42
+pad_name = "PE5"
+gpio = 133
+
+
+[[pins]]
+pin = 43
+pad_name = "PE4"
+gpio = 132
+
+
+[[pins]]
+pin = 44
+pad_name = "PE0"
+gpio = 128
+
+
+[[pins]]
+pin = 45
+pad_name = "PE1"
+gpio = 129
+
+
+[[pins]]
+pin = 52
+pad_name = "PD22"
+gpio = 118
+
+
+[[pins]]
+pin = 53
+pad_name = "PD21"
+gpio = 117
+
+
+[[pins]]
+pin = 54
+pad_name = "PD20"
+gpio = 116
+
+
+[[pins]]
+pin = 55
+pad_name = "PD0"
+gpio = 96
+
+
+[[pins]]
+pin = 56
+pad_name = "PD1"
+gpio = 97
+
+
+[[pins]]
+pin = 57
+pad_name = "PD2"
+gpio = 98
+
+
+[[pins]]
+pin = 58
+pad_name = "PD3"
+gpio = 99
+
+
+[[pins]]
+pin = 59
+pad_name = "PD4"
+gpio = 100
+
+
+[[pins]]
+pin = 60
+pad_name = "PD5"
+gpio = 101
+
+
+[[pins]]
+pin = 61
+pad_name = "PD6"
+gpio = 102
+
+
+[[pins]]
+pin = 62
+pad_name = "PD7"
+gpio = 103
+
+
+[[pins]]
+pin = 63
+pad_name = "PD8"
+gpio = 104
+
+
+[[pins]]
+pin = 64
+pad_name = "PD9"
+gpio = 105
+
+
+[[pins]]
+pin = 67
+pad_name = "PD10"
+gpio = 106
+
+
+[[pins]]
+pin = 68
+pad_name = "PD11"
+gpio = 107
+
+
+[[pins]]
+pin = 69
+pad_name = "PD13"
+gpio = 109
+
+
+[[pins]]
+pin = 70
+pad_name = "PD12"
+gpio = 108
+
+
+[[pins]]
+pin = 71
+pad_name = "PD14"
+gpio = 110
+
+
+[[pins]]
+pin = 72
+pad_name = "PD15"
+gpio = 111
+
+
+[[pins]]
+pin = 73
+pad_name = "PD16"
+gpio = 112
+
+
+[[pins]]
+pin = 74
+pad_name = "PD17"
+gpio = 113
+
+
+[[pins]]
+pin = 75
+pad_name = "PD18"
+gpio = 114
+
+
+[[pins]]
+pin = 76
+pad_name = "PD19"
+gpio = 115
+
+
+[[pins]]
+pin = 79
+pad_name = "PB7"
+gpio = 39
+
+
+[[pins]]
+pin = 80
+pad_name = "PB6"
+gpio = 38
+
+
+[[pins]]
+pin = 82
+pad_name = "PB5"
+gpio = 37
+
+
+[[pins]]
+pin = 84
+pad_name = "PB4"
+gpio = 36
+
+
+[[pins]]
+pin = 85
+pad_name = "PB3"
+gpio = 35
+
+
+[[pins]]
+pin = 86
+pad_name = "PB2"
+gpio = 34
+
+
+[[pins]]
+pin = 101
+pad_name = "GPADC0"
+
+
+[[pins]]
+pin = 118
+pad_name = "PG1"
+gpio = 193
+
+
+[[pins]]
+pin = 119
+pad_name = "PG2"
+gpio = 194
+
+
+[[pins]]
+pin = 120
+pad_name = "PG0"
+gpio = 192
+
+
+[[pins]]
+pin = 121
+pad_name = "PG3"
+gpio = 195
+
+
+[[pins]]
+pin = 122
+pad_name = "PG5"
+gpio = 197
+
+
+[[pins]]
+pin = 123
+pad_name = "PG4"
+gpio = 196
+
+
+[[pins]]
+pin = 124
+pad_name = "PG12"
+gpio = 204
+
+
+[[pins]]
+pin = 125
+pad_name = "PG13"
+gpio = 205
+
+
+[[pins]]
+pin = 126
+pad_name = "PG14"
+gpio = 206
+
+
+[[pins]]
+pin = 127
+pad_name = "PG15"
+gpio = 207
