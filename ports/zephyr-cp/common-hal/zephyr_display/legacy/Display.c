@@ -179,7 +179,10 @@ bool common_hal_zephyr_display_display_set_brightness(zephyr_display_display_obj
     return true;
 }
 
-static bool zephyr_display_refresh_area(zephyr_display_display_obj_t *self, const displayio_area_t *area) {
+// last_area: the refresh's last area, whose last write ends the frame. Drivers
+// that double buffer show a frame when it ends (frame_incomplete false), so
+// marking every write as the end would wait for the display once per write.
+static bool zephyr_display_refresh_area(zephyr_display_display_obj_t *self, const displayio_area_t *area, bool last_area) {
     uint16_t buffer_size = CIRCUITPY_DISPLAY_AREA_BUFFER_SIZE / sizeof(uint32_t);
 
     displayio_area_t clipped;
@@ -309,7 +312,7 @@ static bool zephyr_display_refresh_area(zephyr_display_display_obj_t *self, cons
             .width = width,
             .height = height,
             .pitch = width,
-            .frame_incomplete = false,
+            .frame_incomplete = !last_area || j != subrectangles - 1,
         };
 
         int err = display_write(self->device, subrectangle.x1, subrectangle.y1, &desc, buffer);
@@ -330,7 +333,7 @@ static void zephyr_display_refresh(zephyr_display_display_obj_t *self) {
 
     const displayio_area_t *current_area = zephyr_display_get_refresh_areas(self);
     while (current_area != NULL) {
-        if (!zephyr_display_refresh_area(self, current_area)) {
+        if (!zephyr_display_refresh_area(self, current_area, current_area->next == NULL)) {
             break;
         }
         current_area = current_area->next;
