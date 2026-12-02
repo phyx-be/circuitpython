@@ -94,6 +94,33 @@ mp_obj_t common_hal_wifi_scannednetworks_next(wifi_scannednetworks_obj_t *self) 
     }
 }
 
+// The scan request goes out from a thread of its own: a driver may handle it
+// synchronously (the ESP32-C3's ESP-Hosted driver returns when the scan is
+// done, 2.5 s later), which would block Python.
+static K_THREAD_STACK_DEFINE(scan_stack, 2048);
+static struct k_work_q scan_queue;
+static bool scan_queue_started;
+static struct net_if *scan_netif;
+
+static void scan_request(struct k_work *work) {
+    ARG_UNUSED(work);
+
+    // No channels given: all of them
+    struct wifi_scan_params params = { 0 };
+    params.bands = BIT(WIFI_FREQ_BAND_2_4_GHZ);
+    int res = net_mgmt(NET_REQUEST_WIFI_SCAN, scan_netif, &params, sizeof(params));
+    if (res != 0) {
+        LOG_ERR("Failed to start wifi scan %d", res);
+        // Done, with nothing: the scan may already be gone (stopped)
+        wifi_radio_obj_t *radio = &common_hal_wifi_radio_obj;
+        if (radio->current_scan != NULL) {
+            k_poll_signal_raise(&radio->current_scan->scan_done, res);
+        }
+    }
+}
+
+static K_WORK_DEFINE(scan_work, scan_request);
+
 void wifi_scannednetworks_start(wifi_scannednetworks_obj_t *self) {
     k_poll_signal_init(&self->scan_done);
     k_poll_event_init(&self->events[2],
@@ -101,15 +128,14 @@ void wifi_scannednetworks_start(wifi_scannednetworks_obj_t *self) {
         K_POLL_MODE_NOTIFY_ONLY,
         &self->scan_done);
 
-    // No channels given: all of them
-    struct wifi_scan_params params = { 0 };
-    params.bands = BIT(WIFI_FREQ_BAND_2_4_GHZ);
-    int res = net_mgmt(NET_REQUEST_WIFI_SCAN, self->netif, &params, sizeof(params));
-    if (res != 0) {
-        LOG_ERR("Failed to start wifi scan %d", res);
-        wifi_scannednetworks_done(self);
-        raise_zephyr_error(res);
+    if (!scan_queue_started) {
+        k_work_queue_start(&scan_queue, scan_stack, K_THREAD_STACK_SIZEOF(scan_stack),
+            K_PRIO_PREEMPT(CONFIG_NUM_PREEMPT_PRIORITIES - 2), NULL);
+        k_thread_name_set(&scan_queue.thread, "wifi_scan");
+        scan_queue_started = true;
     }
+    scan_netif = self->netif;
+    k_work_submit_to_queue(&scan_queue, &scan_work);
 }
 
 void wifi_scannednetworks_deinit(wifi_scannednetworks_obj_t *self) {
