@@ -250,11 +250,9 @@ mp_obj_t common_hal_wifi_radio_start_scanning_networks(wifi_radio_obj_t *self, u
 
     wifi_scannednetworks_obj_t *scan = mp_obj_malloc(wifi_scannednetworks_obj_t, &wifi_scannednetworks_type);
     self->current_scan = scan;
-    scan->current_channel_index = 0;
     scan->start_channel = start_channel;
     scan->end_channel = stop_channel;
     scan->done = false;
-    scan->channel_scan_in_progress = false;
     scan->netif = self->sta_netif;
 
     k_msgq_init(&scan->msgq, scan->msgq_buffer, sizeof(struct wifi_scan_result), MAX_BUFFERED_SCAN_RESULTS);
@@ -269,7 +267,7 @@ mp_obj_t common_hal_wifi_radio_start_scanning_networks(wifi_radio_obj_t *self, u
         K_POLL_TYPE_MSGQ_DATA_AVAILABLE,
         K_POLL_MODE_NOTIFY_ONLY,
         &scan->msgq);
-    wifi_scannednetworks_scan_next_channel(scan);
+    wifi_scannednetworks_start(scan);
     LOG_DBG("common_hal_wifi_radio_start_scanning_networks done %p", scan);
     return scan;
 }

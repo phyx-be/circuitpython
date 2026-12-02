@@ -72,7 +72,7 @@ static void _event_handler(struct net_mgmt_event_callback *cb, uint64_t mgmt_eve
                 k_thread_name_get(k_current_get()),
                 k_thread_priority_get(k_current_get()));
             if (self->current_scan != NULL) {
-                k_poll_signal_raise(&self->current_scan->channel_done, 0);
+                k_poll_signal_raise(&self->current_scan->scan_done, 0);
             }
             break;
         case NET_EVENT_WIFI_CONNECT_RESULT: {

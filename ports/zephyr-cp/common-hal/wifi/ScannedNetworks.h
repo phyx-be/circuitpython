@@ -14,12 +14,14 @@
 #include <zephyr/kernel.h>
 #include <zephyr/net/wifi_mgmt.h>
 
-#define MAX_BUFFERED_SCAN_RESULTS 10
+// Results the scan may find before Python takes them: the scan runs on its
+// own, whether or not Python is iterating.
+#define MAX_BUFFERED_SCAN_RESULTS 32
 
 typedef struct {
     mp_obj_base_t base;
-    uint8_t current_channel_index;
-    struct k_poll_signal channel_done;
+    // Raised when the scan is done
+    struct k_poll_signal scan_done;
     struct k_poll_event events[3];
 
     // Hold results as they move from the callback to the CP thread.
@@ -35,9 +37,8 @@ typedef struct {
     struct net_if *netif;
 
     bool done;
-    bool channel_scan_in_progress;
 } wifi_scannednetworks_obj_t;
 
 void wifi_scannednetworks_scan_result(wifi_scannednetworks_obj_t *self, struct wifi_scan_result *result);
-void wifi_scannednetworks_scan_next_channel(wifi_scannednetworks_obj_t *self);
+void wifi_scannednetworks_start(wifi_scannednetworks_obj_t *self);
 void wifi_scannednetworks_deinit(wifi_scannednetworks_obj_t *self);
