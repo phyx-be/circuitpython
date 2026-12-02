@@ -4,6 +4,10 @@
 //
 // SPDX-License-Identifier: MIT
 
+#include <zephyr/devicetree.h>
+#if defined(CONFIG_SENSOR)
+#include <zephyr/drivers/sensor.h>
+#endif
 #include "py/runtime.h"
 
 #include "common-hal/microcontroller/Processor.h"
@@ -45,7 +49,18 @@ static ssize_t uid_from_wifi_mac(uint8_t raw_id[]) {
 #endif
 
 
+// The die temperature from the board's die-temp0 sensor, if it has one
 float common_hal_mcu_processor_get_temperature(void) {
+    #if DT_NODE_EXISTS(DT_ALIAS(die_temp0)) && defined(CONFIG_SENSOR)
+    const struct device *sensor = DEVICE_DT_GET(DT_ALIAS(die_temp0));
+    struct sensor_value value;
+
+    if (device_is_ready(sensor) &&
+        sensor_sample_fetch_chan(sensor, SENSOR_CHAN_DIE_TEMP) == 0 &&
+        sensor_channel_get(sensor, SENSOR_CHAN_DIE_TEMP, &value) == 0) {
+        return sensor_value_to_float(&value);
+    }
+    #endif
     return 0.0;
 }
 
