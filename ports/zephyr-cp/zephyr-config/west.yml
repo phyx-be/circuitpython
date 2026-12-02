@@ -16,7 +16,7 @@ manifest:
     # The Allwinner T113 SoC, the Tess board and their drivers (Phyx Tess)
     - name: tess-zephyr
       url: git@github.com:bertouttier/tess-zephyr.git
-      revision: 1d605b6f802166a77df203416e590050b3d8b713
+      revision: 9cfec998a2fe5937d5e90d828e5a58f83275b9bb
       path: modules/tess-zephyr
     - name: zephyr
       url: https://github.com/adafruit/zephyr
